@@ -1,0 +1,5 @@
+node_modules/
+public-site/
+dist/
+.agent-handoff/
+.DS_Store

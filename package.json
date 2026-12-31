@@ -1,0 +1,49 @@
+{
+	"name": "pragotron.js",
+	"version": "0.1.0",
+	"description": "Mechanical split-flap displays for Canvas 2D and Web Audio",
+	"license": "MIT",
+	"type": "module",
+	"repository": "github:simonvostry/pragotron.js",
+	"homepage": "https://simonvostry.github.io/pragotron.js/",
+	"files": [
+		"dist",
+		"AUDIO.md"
+	],
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./react": {
+			"types": "./dist/react.d.ts",
+			"import": "./dist/react.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc && node scripts/build.mjs",
+		"test": "vitest run --environment jsdom",
+		"prepack": "npm run build",
+		"start": "npm run build && vite preview --outDir public-site"
+	},
+	"peerDependencies": {
+		"react": ">=18"
+	},
+	"peerDependenciesMeta": {
+		"react": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@types/react": "^19.2.0",
+		"esbuild": "^0.28.2",
+		"jsdom": "^28.0.0",
+		"prettier": "^3.7.0",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0",
+		"typescript": "^5.9.3",
+		"vite": "^8.0.0",
+		"vitest": "^4.1.0"
+	}
+}
