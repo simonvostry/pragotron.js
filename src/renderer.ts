@@ -1,4 +1,3 @@
-// Adapted from simonvostry/tabule 3c765212 (variant D) and fda7ee2 (leaf printing). See README.md.
 type Context = CanvasRenderingContext2D;
 export type Leaf = {
 	value: string;
@@ -118,7 +117,7 @@ function flapPins(c: Context, w: number, mid: number) {
 // The renderer and audio engine share the same impact boundary.
 export const landingLeadMs = 16;
 
-// Variant D. The rebound never triggers another hit.
+// The rebound never triggers another hit.
 export function leafPose(elapsed: number, period: number, h: number) {
 	const fall = period - landingLeadMs;
 	const u = Math.min(1, elapsed / fall);

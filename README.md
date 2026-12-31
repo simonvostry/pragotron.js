@@ -6,7 +6,7 @@ A mechanical split-flap display for the browser. TypeScript, Canvas 2D and Web A
 
 ## From a model railway to the browser
 
-Pragotron.js began as the information panel for a model train layout. The panel showed arrivals and departures across the entire layout on one wide screen. The visual reference was [this arrivals board at Praha-Holešovice](https://commons.wikimedia.org/wiki/File:Praha-Hole%C5%A1ovice,_tabule_p%C5%99%C3%ADjezd%C5%AF_(01).jpg).
+I built Pragotron.js because I wanted an authentic arrivals and departures board for my model railroad. I wanted to see the station names flip into place and hear the last click as each row settled.
 
 Watch a destination change on a real board and you may see half a dozen unrelated stations go by. A single drum carries whole printed names. To reach the next station it has to turn past the intervening leaves. A clock has a separate drum for each digit. These two observations shaped the library's API.
 
@@ -16,13 +16,13 @@ This is an independent software project inspired by that hardware. It has no aff
 
 ## Watch the original boards
 
-These are the three videos used during development. The links jump to specific observations.
+See the [arrivals board at Praha-Holešovice](https://commons.wikimedia.org/wiki/File:Praha-Hole%C5%A1ovice,_tabule_p%C5%99%C3%ADjezd%C5%AF_(01).jpg) up close, or jump to the details in these three videos.
 
 | Footage | What to watch for |
 | --- | --- |
 | [Praha-Holešovice, 17 March 2013](https://www.youtube.com/watch?v=KQlcbSptY1M&t=2s) | The delay drum passes through large numbers on its way to a blank. [At 0:14](https://www.youtube.com/watch?v=KQlcbSptY1M&t=14s), compare black local destinations with red express destinations. |
 | [Liberec, original controls](https://www.youtube.com/watch?v=8b769S0X8ZI&t=58s) | Drums come to rest at different times. Here the express train has a red class marker and a black destination. [At 1:00](https://www.youtube.com/watch?v=8b769S0X8ZI&t=60s), look for a thin red edge under some black leaves. |
-| [Two modules up close](https://www.youtube.com/watch?v=ufXMoQlRUaY&t=7s) | One destination appears on both black and red leaves. The [45 to 50 minute transition at 0:19](https://www.youtube.com/watch?v=ufXMoQlRUaY&t=19s) was the motion reference. [At 0:32](https://www.youtube.com/watch?v=ufXMoQlRUaY&t=32s) the drum reaches the exceptional delay messages. |
+| [Two modules up close](https://www.youtube.com/watch?v=ufXMoQlRUaY&t=7s) | One destination appears on both black and red leaves. Watch the flap fall as [45 changes to 50 minutes at 0:19](https://www.youtube.com/watch?v=ufXMoQlRUaY&t=19s). [At 0:32](https://www.youtube.com/watch?v=ufXMoQlRUaY&t=32s) the drum reaches the exceptional delay messages. |
 
 The library models the exposed lower edge using the preceding leaf in the supplied deck. The videos do not establish the hidden order of every drum. Timing was tuned for the model layout.
 
@@ -92,8 +92,6 @@ React 18 or newer is optional. The core works without React. The package embeds 
 
 ## Motion and timing
 
-The renderer comes from the original **Tabule** model railway project, variant D, commit `3c765212f1b082c6a4ff0266bf4205aea1747f63`. Leaf printing follows `fda7ee2766bb7a88c404d8059948b1df2148f436`. This library contains no layout data, control system or announcement recordings.
-
 The pivot travels between two exposed pins. A rigid leaf accelerates through a perspective projection, casts a moving shadow and bounces once. Seven samples spaced 2.35 ms apart span 14.1 ms. The exposure shortens during the final 18 ms of the fall. The print is sharp at impact, with 16 ms left for the rebound.
 
 Ordinary flips take 169–213 ms and clock digits take 318 ms. Rows pause for 300 ms. The engine caps elapsed wall time at 48 ms per frame before applying the speed multiplier. A stalled frame slows the motion. Impacts share the paint callback, simultaneous hits merge, and a 22 ms simulation-time guard suppresses near duplicates. [How the four clicks were made](AUDIO.md).
@@ -102,6 +100,6 @@ Ordinary flips take 169–213 ms and clock digits take 318 ms. Rows pause for 30
 
 Use Node.js 24 and npm. Run `npm ci`, `npm test`, `npm run build` and `npm start`. The build writes the ESM library and TypeScript declarations to `dist/` and the static playground to `public-site/`. Run `npm pack` to produce an installable tarball. The Pages workflow builds and tests changes before deployment.
 
-Tests cover pivot geometry, exposure, rebound, ordered drums, changing targets, reduced motion and synthetic one-hour playback at two frame rates. During extraction, 93 normal-speed and 289 quarter-speed Chromium frames matched the original reference pixel for pixel.
+Tests cover pivot geometry, exposure, rebound, ordered drums, changing targets, reduced motion and synthetic one-hour playback at two frame rates.
 
 [MIT](LICENSE) © 2026 Simon Vostry

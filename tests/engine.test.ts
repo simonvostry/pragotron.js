@@ -18,7 +18,7 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-describe("Pragotron D", () => {
+describe("Pragotron", () => {
 	it("only shows a red edge over a red preceding position of the same drum", () => {
 		const deck = [
 			{ value: "A" },
