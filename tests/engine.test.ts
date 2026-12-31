@@ -213,3 +213,37 @@ describe("Pragotron", () => {
 		expect(paint.mock.calls.at(-2)?.[0]).toEqual(tile("D"));
 	});
 });
+
+it("tracks queued rows and starts an ordered blank with a full turn", () => {
+	let tick: FrameRequestCallback = () => {};
+	vi.spyOn(performance, "now").mockReturnValue(0);
+	vi.stubGlobal("requestAnimationFrame", (fn: FrameRequestCallback) => {
+		tick = fn;
+		return 1;
+	});
+	const flapStrip = vi.fn((_tiles: Tile[]) => document.createElement("canvas"));
+	const engine = createEngine(
+		{ paint: vi.fn(), flipLeaf: vi.fn(), flapStrip },
+		{ hit: vi.fn(), begin: vi.fn(), idle: vi.fn(), stop: vi.fn() },
+	);
+	engine.update(
+		[
+			{
+				...tile(""),
+				ordered: true,
+				cycle: "first",
+				deck: [{ value: "" }, { value: "A" }],
+			},
+			tile("C", 1),
+		],
+		true,
+	);
+	expect(flapStrip.mock.calls[0][0].map((t) => t.value)).toEqual(["", "A", ""]);
+	expect(engine.rowSettled(0)).toBe(false);
+	expect(engine.rowSettled(1)).toBe(false);
+	for (let ms = 16; ms <= 400; ms += 16) tick(ms);
+	expect(engine.rowSettled(0)).toBe(true);
+	expect(engine.rowSettled(1)).toBe(false);
+	for (let ms = 416; ms <= 960; ms += 16) tick(ms);
+	expect(engine.rowSettled(1)).toBe(true);
+});

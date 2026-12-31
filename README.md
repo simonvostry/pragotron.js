@@ -28,7 +28,7 @@ The library models the exposed lower edge using the preceding leaf in the suppli
 
 ## Usage
 
-Choose **Get code** in the [playground](https://simonvostry.github.io/pragotron.js/) for a complete HTML example. The example loads the current browser module from GitHub Pages. For a pinned build, download the [versioned package](https://github.com/simonvostry/pragotron.js/releases/tag/v0.1.0) and run `npm install ./pragotron.js-0.1.0.tgz`.
+Choose **Get code** in the [playground](https://simonvostry.github.io/pragotron.js/) for a complete HTML example. The example loads the current browser module from GitHub Pages. For a pinned build, download the [versioned package](https://github.com/simonvostry/pragotron.js/releases/tag/v0.2.0) and run `npm install ./pragotron.js-0.2.0.tgz`.
 
 ```html
 <canvas id="board" width="1288" height="146" role="img" aria-label="Pragotron.js"></canvas>
@@ -89,6 +89,14 @@ export function Sign({ text }: { text: string }) {
 ```
 
 React 18 or newer is optional. The core works without React. The package embeds the WAV, so a locally bundled display can run offline.
+
+### Host integration
+
+For offline projects with classic scripts, embed the file resolved by `require.resolve("pragotron.js/global")` at build time and retain the MIT notice. It exposes the same API as `Pragotron` in the script scope.
+
+Use `board.rowSettled(row)` to check whether every drum has reached the latest requested value, including rows waiting their turn. For custom drawing, pass `createRenderer(context)` and a sound object with `begin`, `hit`, `idle` and `stop` to `createEngine`. The renderer option `{ shareColumns: true }` lets sequential rows reuse one strip per column. Use it only with non-overlapping rows.
+
+If your app manages its own AudioContext, call `const clicks = createClickPlayer()` and `clicks.prepare(context)` after a user gesture. Forward visible impacts to `clicks.hit(context, count, level)` with a level from 0 to 1. The player skips hits while decoding or suspended. Use `clicks.silence()` to stop only the effects. The host owns the context lifecycle and decides when other audio takes priority.
 
 ## Motion and timing
 

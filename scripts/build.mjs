@@ -1,13 +1,19 @@
 import { build } from "esbuild";
 import { cp, rm } from "node:fs/promises";
 
-await build({
+const core = {
 	entryPoints: ["src/index.ts"],
 	bundle: true,
-	format: "esm",
+
 	target: "es2022",
 	loader: { ".wav": "dataurl" },
-	outfile: "dist/index.js",
+};
+await build({ ...core, format: "esm", outfile: "dist/index.js" });
+await build({
+	...core,
+	format: "iife",
+	globalName: "Pragotron",
+	outfile: "dist/pragotron.global.js",
 });
 await build({
 	entryPoints: ["src/react.tsx"],

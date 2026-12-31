@@ -2,8 +2,19 @@ import { createEngine } from "./engine.js";
 import { createRenderer, type Tile } from "./renderer.js";
 import { createSound } from "./sound.js";
 
-export { createEngine, sequenceFor } from "./engine.js";
-export { createSound } from "./sound.js";
+export {
+	createEngine,
+	sequenceFor,
+	periodFor,
+	tileChanged,
+	blankTile,
+} from "./engine.js";
+export {
+	createSound,
+	createClickPlayer,
+	flapPeaks,
+	clickWav,
+} from "./sound.js";
 export {
 	createRenderer,
 	paintLeaf,
@@ -86,6 +97,7 @@ export function createBoard(
 		update,
 		destroy,
 		setSpeed: engine.setSpeed,
+		rowSettled: engine.rowSettled,
 		mute: (value: boolean) => {
 			if (!disposed) sound.mute(value);
 		},

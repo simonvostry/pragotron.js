@@ -59,3 +59,35 @@ it("uses the current output time, rotates samples and never queues a muted or su
 vi.mock("../assets/cvaknuti.wav", () => ({
 	default: "data:audio/wav;base64,AA==",
 }));
+
+it("uses the host audio context without managing its lifetime", async () => {
+	const { createClickPlayer } = await import("../src/sound");
+	const start = vi.fn(),
+		stop = vi.fn(),
+		ramp = vi.fn();
+	const context = {
+		state: "running",
+		currentTime: 7,
+		decodeAudioData: async () => ({ duration: 0.84 }),
+		createBufferSource: () => ({
+			start,
+			stop,
+			playbackRate: {},
+			connect: () => ({ connect() {} }),
+		}),
+		createGain: () => ({
+			gain: { setValueAtTime() {}, linearRampToValueAtTime: ramp },
+		}),
+	} as unknown as AudioContext;
+	const player = createClickPlayer();
+	player.prepare(context);
+	player.hit(context, 1);
+	expect(start).not.toHaveBeenCalled();
+	await Promise.resolve();
+	player.hit(context, 1, 0);
+	player.hit(context, 1, 0.5);
+	expect(start).toHaveBeenCalledOnce();
+	expect(ramp.mock.calls[0][0]).toBeCloseTo(0.1175);
+	player.silence();
+	expect(stop).toHaveBeenCalledOnce();
+});

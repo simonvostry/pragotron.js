@@ -1,6 +1,6 @@
 {
 	"name": "pragotron.js",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Mechanical split-flap displays for Canvas 2D and Web Audio",
 	"license": "MIT",
 	"type": "module",
@@ -14,12 +14,14 @@
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"default": "./dist/index.js"
 		},
 		"./react": {
 			"types": "./dist/react.d.ts",
-			"import": "./dist/react.js"
-		}
+			"default": "./dist/react.js"
+		},
+		"./global": "./dist/pragotron.global.js",
+		"./license": "./LICENSE"
 	},
 	"scripts": {
 		"build": "tsc && node scripts/build.mjs",

@@ -240,13 +240,18 @@ function drawFlapPose(
 	flapPins(c, w, axis);
 }
 
-export function createRenderer(c: Context) {
+export function createRenderer(c: Context, { shareColumns = false } = {}) {
 	const flapSurfaces = new Map<string, Context>();
 	const flapStrips = new Map<string, HTMLCanvasElement>();
 
 	function flapStrip(sequence: Tile[]) {
 		const { x, w, h, row } = sequence[0];
-		const key = [row, x, w, h].join("/");
+		const key = [
+			shareColumns && !sequence[0].independent ? Math.min(row, 0) : row,
+			x,
+			w,
+			h,
+		].join("/");
 		let strip = flapStrips.get(key);
 		if (!strip) {
 			strip = document.createElement("canvas");
@@ -257,6 +262,7 @@ export function createRenderer(c: Context) {
 		if (strip.height < h * sequence.length) strip.height = h * sequence.length;
 		const context = strip.getContext("2d")!;
 		context.save();
+		context.clearRect(0, 0, strip.width, sequence.length * h);
 		for (const tile of sequence) {
 			paintLeaf(context, tile, false);
 			context.translate(0, h);
